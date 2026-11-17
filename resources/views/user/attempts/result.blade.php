@@ -1,0 +1,92 @@
+@extends('layouts.user')
+
+@section('title', 'Result')
+@section('page_title', 'Quiz Result')
+
+@section('content')
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        {{-- Summary Card --}}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body text-center p-4">
+                @if($attempt->isPassed())
+                    <i class="bi bi-trophy-fill display-3 text-warning"></i>
+                    <h2 class="fw-bold mt-2 text-success">Congratulations!</h2>
+                    <p class="text-muted">আপনি এই level পাস করেছেন।</p>
+                @else
+                    <i class="bi bi-emoji-frown-fill display-3 text-danger"></i>
+                    <h2 class="fw-bold mt-2 text-danger">Better luck next time</h2>
+                    <p class="text-muted">Pass mark {{ $attempt->level->pass_mark }}% — আপনি পেয়েছেন {{ $attempt->percentage() }}%</p>
+                @endif
+
+                <div class="row g-3 mt-3">
+                    <div class="col-6 col-md-3">
+                        <div class="border rounded p-2">
+                            <div class="fw-bold fs-5 text-primary">{{ $attempt->score }}</div>
+                            <small class="text-muted">Score / {{ $attempt->level->total_marks }}</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="border rounded p-2">
+                            <div class="fw-bold fs-5 text-success">{{ $attempt->correct_count }}</div>
+                            <small class="text-muted">Correct</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="border rounded p-2">
+                            <div class="fw-bold fs-5 text-danger">{{ $attempt->wrong_count }}</div>
+                            <small class="text-muted">Wrong</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="border rounded p-2">
+                            <div class="fw-bold fs-5 text-secondary">{{ $attempt->skipped_count }}</div>
+                            <small class="text-muted">Skipped</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-center mt-4">
+                    <a href="{{ route('user.categories.show', $attempt->level->category) }}"
+                       class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Levels
+                    </a>
+                    <a href="{{ route('user.attempts.index') }}" class="btn btn-outline-secondary">
+                        All Attempts
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {{-- Detailed Review --}}
+        <h5 class="fw-bold mb-3">Answer Review</h5>
+        @foreach($attempt->answers as $i => $ans)
+            <div class="card border-0 shadow-sm mb-2">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="fw-semibold">Q{{ $i + 1 }}: {{ $ans->question->localizedQuestion() }}</span>
+                        <span class="badge bg-{{ $ans->is_correct ? 'success' : ($ans->option_id ? 'danger' : 'secondary') }}">
+                            {{ $ans->is_correct ? '✓' : ($ans->option_id ? '✗' : '–') }}
+                        </span>
+                    </div>
+                    <div class="row g-2 small">
+                        @foreach($ans->question->options as $opt)
+                            <div class="col-md-6">
+                                <div class="p-2 rounded border
+                                    {{ $opt->is_correct ? 'bg-success-subtle border-success' : '' }}
+                                    {{ $ans->option_id == $opt->id && !$opt->is_correct ? 'bg-danger-subtle border-danger' : '' }}">
+                                    {{ $opt->localizedOption() }}
+                                    @if($opt->is_correct) <i class="bi bi-check-circle-fill text-success"></i> @endif
+                                    @if($ans->option_id == $opt->id && !$opt->is_correct) <i class="bi bi-x-circle-fill text-danger"></i> @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</div>
+
+@endsection
