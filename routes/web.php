@@ -48,6 +48,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('attempts', [\App\Http\Controllers\Admin\AttemptController::class, 'index'])->name('attempts.index');
     Route::get('attempts/{attempt}', [\App\Http\Controllers\Admin\AttemptController::class, 'show'])->name('attempts.show');
+
+    Route::resource('import-sources', \App\Http\Controllers\Admin\ImportSourceController::class)
+        ->except(['show']);
+    Route::post('import-sources/{importSource}/run', [\App\Http\Controllers\Admin\ImportSourceController::class, 'run'])
+        ->name('import-sources.run');
+
+    Route::get('import-logs', [\App\Http\Controllers\Admin\ImportLogController::class, 'index'])
+        ->name('import-logs.index');
+    Route::get('import-logs/{importLog}', [\App\Http\Controllers\Admin\ImportLogController::class, 'show'])
+        ->name('import-logs.show');
 });
 
 // User routes
