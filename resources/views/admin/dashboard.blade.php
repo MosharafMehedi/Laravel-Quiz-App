@@ -342,6 +342,7 @@
             cutout: '60%',
         }
     });
+    
 
     // Category doughnut
     new Chart(document.getElementById('categoryChart'), {
@@ -360,6 +361,7 @@
         options: {
             responsive: true,
             plugins: {
+                
                 legend: { position: 'right' }
             },
             cutout: '55%',
