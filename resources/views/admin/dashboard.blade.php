@@ -342,7 +342,6 @@
             cutout: '60%',
         }
     });
-    
 
     // Category doughnut
     new Chart(document.getElementById('categoryChart'), {
