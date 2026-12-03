@@ -108,6 +108,18 @@ return [
     'attempts_7days' => 'Recent 7 Days Attempts',
     'questions_by_category' => 'Questions by Category',
     'users_7days' => 'Users in Last 7 Days',
+    'add_user' => 'Add User',
+    'add_category' => 'Add Category',
+    'add_level' => 'Add Level',
+    'add_question' => 'Add Question',
+    'view_all' => 'View All',
+    'total' => 'Total',
+    'date' => 'Date',
+    'instruction_1'=> 'Each question has a specified time limit.',
+    'instruction_2'=> 'Questions you do not answer will be skipped.',
+    'instruction_3'=> 'Your answers will be submitted for evaluation.',
+    'instruction_4'=> 'Your answers will be submitted for evaluation.',
+    'start_quiz_now' => 'Start Quiz Now',
 
     // Messages
     'no_data' => 'No data',
