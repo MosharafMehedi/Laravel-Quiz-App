@@ -1,14 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard')
-@section('page_title', 'Dashboard')
+@section('title', __('messages.dashboard'))
+@section('page_title', __('messages.dashboard'))
 
 @section('content')
 
-{{-- Welcome --}}
 <div class="mb-4">
-    <h2 class="h3 fw-bold mb-1">স্বাগতম, {{ auth()->user()->name }}! 👋</h2>
-    <p class="text-muted mb-0">আপনার কুইজ সিস্টেমের সারসংক্ষেপ এক নজরে</p>
+    <h2 class="h3 fw-bold mb-1">{{ __('messages.welcome') }}, {{ auth()->user()->name }}! 👋</h2>
 </div>
 
 {{-- Stats Cards --}}
@@ -16,72 +14,66 @@
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-grid fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['categories'] }}</h3>
-                <small class="text-muted">Categories</small>
+                <small class="text-muted">{{ __('messages.categories') }}</small>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-info-subtle text-info d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-info-subtle text-info d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-layers fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['levels'] }}</h3>
-                <small class="text-muted">Levels</small>
+                <small class="text-muted">{{ __('messages.levels') }}</small>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-warning-subtle text-warning d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-warning-subtle text-warning d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-question-circle fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['questions'] }}</h3>
-                <small class="text-muted">Questions</small>
+                <small class="text-muted">{{ __('messages.questions') }}</small>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-people fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['users'] }}</h3>
-                <small class="text-muted">Users</small>
+                <small class="text-muted">{{ __('messages.users') }}</small>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-check2-circle fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['attempts'] }}</h3>
-                <small class="text-muted">Completed</small>
+                <small class="text-muted">{{ __('messages.completed') }}</small>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-4 col-xl-2">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center py-3">
-                <div class="rounded-circle bg-secondary-subtle text-secondary d-inline-flex align-items-center justify-content-center mb-2"
-                     style="width: 44px; height: 44px;">
+                <div class="rounded-circle bg-secondary-subtle text-secondary d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-hourglass-split fs-5"></i>
                 </div>
                 <h3 class="fw-bold mb-0">{{ $stats['in_progress'] }}</h3>
-                <small class="text-muted">In Progress</small>
+                <small class="text-muted">{{ __('messages.in_progress') }}</small>
             </div>
         </div>
     </div>
@@ -91,19 +83,13 @@
 <div class="row g-3 mb-3">
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold">Quiz Attempts — Last 7 Days</h6>
-            </div>
-            <div class="card-body">
-                <canvas id="attemptsChart" height="90"></canvas>
-            </div>
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">{{ __('messages.attempts_7days') }}</h6></div>
+            <div class="card-body"><canvas id="attemptsChart" height="90"></canvas></div>
         </div>
     </div>
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold">Pass vs Fail</h6>
-            </div>
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">{{ __('messages.pass_fail') }}</h6></div>
             <div class="card-body d-flex align-items-center justify-content-center">
                 <canvas id="passFailChart" style="max-height: 220px;"></canvas>
             </div>
@@ -115,19 +101,13 @@
 <div class="row g-3 mb-3">
     <div class="col-lg-5">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold">User Registrations — Last 7 Days</h6>
-            </div>
-            <div class="card-body">
-                <canvas id="usersChart" height="150"></canvas>
-            </div>
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">{{ __('messages.users_7days') }}</h6></div>
+            <div class="card-body"><canvas id="usersChart" height="150"></canvas></div>
         </div>
     </div>
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold">Questions by Category</h6>
-            </div>
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">{{ __('messages.questions_by_category') }}</h6></div>
             <div class="card-body d-flex align-items-center justify-content-center">
                 <canvas id="categoryChart" style="max-height: 260px;"></canvas>
             </div>
@@ -140,29 +120,26 @@
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 fw-bold">Recent Attempts</h6>
-                <a href="{{ route('admin.attempts.index') }}" class="btn btn-sm btn-outline-primary">
-                    View All
-                </a>
+                <h6 class="mb-0 fw-bold">{{ __('messages.recent_attempts') }}</h6>
+                <a href="{{ route('admin.attempts.index') }}" class="btn btn-sm btn-outline-primary">{{ __('messages.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>User</th>
-                                <th>Level</th>
-                                <th>Score</th>
-                                <th>Status</th>
-                                <th>Date</th>
+                                <th>{{ __('messages.users') }}</th>
+                                <th>{{ __('messages.level') }}</th>
+                                <th>{{ __('messages.score') }}</th>
+                                <th>{{ __('messages.status') }}</th>
+                                <th>{{ __('messages.date') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($recentAttempts as $a)
                                 <tr>
                                     <td>
-                                        <a href="{{ route('admin.users.show', $a->user_id) }}"
-                                           class="text-decoration-none">
+                                        <a href="{{ route('admin.users.show', $a->user_id) }}" class="text-decoration-none">
                                             {{ $a->user->name ?? '—' }}
                                         </a>
                                     </td>
@@ -182,7 +159,7 @@
                                     <td><small class="text-muted">{{ $a->started_at?->format('d M') }}</small></td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5" class="text-center text-muted py-3">No attempts yet.</td></tr>
+                                <tr><td colspan="5" class="text-center text-muted py-3">{{ __('messages.no_data') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -193,18 +170,16 @@
 
     <div class="col-lg-5">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold">🏆 Top Students</h6>
-            </div>
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">🏆 {{ __('messages.top_students') }}</h6></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th>#</th>
-                                <th>Name</th>
-                                <th>Attempts</th>
-                                <th>Score</th>
+                                <th>{{ __('messages.name') }}</th>
+                                <th>{{ __('messages.attempts') }}</th>
+                                <th>{{ __('messages.score') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -218,8 +193,7 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <a href="{{ route('admin.users.show', $ts->user_id) }}"
-                                           class="text-decoration-none fw-semibold">
+                                        <a href="{{ route('admin.users.show', $ts->user_id) }}" class="text-decoration-none fw-semibold">
                                             {{ $ts->user->name ?? '—' }}
                                         </a>
                                     </td>
@@ -227,7 +201,7 @@
                                     <td><strong class="text-primary">{{ $ts->total_score }}</strong></td>
                                 </tr>
                             @empty
-                                <tr><td colspan="4" class="text-center text-muted py-3">No data yet.</td></tr>
+                                <tr><td colspan="4" class="text-center text-muted py-3">{{ __('messages.no_data') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -239,25 +213,23 @@
 
 {{-- Quick Actions --}}
 <div class="card border-0 shadow-sm mt-3">
-    <div class="card-header bg-white py-3">
-        <h6 class="mb-0 fw-bold">Quick Actions</h6>
-    </div>
+    <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">{{ __('messages.quick_actions') }}</h6></div>
     <div class="card-body">
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('admin.categories.create') }}" class="btn btn-outline-primary">
-                <i class="bi bi-plus-circle"></i> Add Category
+                <i class="bi bi-plus-circle"></i> {{ __('messages.add_category') }}
             </a>
             <a href="{{ route('admin.levels.create') }}" class="btn btn-outline-info">
-                <i class="bi bi-plus-circle"></i> Add Level
+                <i class="bi bi-plus-circle"></i> {{ __('messages.add_level') }}
             </a>
             <a href="{{ route('admin.questions.create') }}" class="btn btn-outline-warning">
-                <i class="bi bi-plus-circle"></i> Add Question
+                <i class="bi bi-plus-circle"></i> {{ __('messages.add_question') }}
             </a>
             <a href="{{ route('admin.users.create') }}" class="btn btn-outline-success">
-                <i class="bi bi-person-plus"></i> Add User
+                <i class="bi bi-person-plus"></i> {{ __('messages.add_user') }}
             </a>
             <a href="{{ route('admin.import-sources.index') }}" class="btn btn-outline-secondary">
-                <i class="bi bi-cloud-download"></i> Import Data
+                <i class="bi bi-cloud-download"></i> {{ __('messages.import_sources') }}
             </a>
         </div>
     </div>
@@ -268,103 +240,69 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-    // Chart.js defaults
     Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
     Chart.defaults.color = '#64748b';
 
-    // Attempts line chart
     new Chart(document.getElementById('attemptsChart'), {
         type: 'line',
         data: {
             labels: @json($labels),
             datasets: [{
-                label: 'Attempts',
+                label: @json(__('messages.attempts')),
                 data: @json($attemptsData),
                 borderColor: '#4f46e5',
                 backgroundColor: 'rgba(79,70,229,0.1)',
-                fill: true,
-                tension: 0.4,
-                borderWidth: 2,
-                pointBackgroundColor: '#4f46e5',
-                pointRadius: 4,
+                fill: true, tension: 0.4, borderWidth: 2,
+                pointBackgroundColor: '#4f46e5', pointRadius: 4,
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 1 } },
-                x: { grid: { display: false } }
-            }
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }
         }
     });
 
-    // Users bar chart
     new Chart(document.getElementById('usersChart'), {
         type: 'bar',
         data: {
             labels: @json($labels),
             datasets: [{
-                label: 'New Users',
+                label: @json(__('messages.users')),
                 data: @json($usersData),
-                backgroundColor: '#10b981',
-                borderRadius: 6,
+                backgroundColor: '#10b981', borderRadius: 6,
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 1 } },
-                x: { grid: { display: false } }
-            }
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }
         }
     });
 
-    // Pass vs Fail pie
     new Chart(document.getElementById('passFailChart'), {
         type: 'doughnut',
         data: {
-            labels: ['Passed', 'Failed'],
+            labels: [@json(__('messages.passed')), @json(__('messages.failed'))],
             datasets: [{
                 data: [{{ $passed }}, {{ $failed }}],
-                backgroundColor: ['#10b981', '#ef4444'],
-                borderWidth: 0,
+                backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0,
             }]
         },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'bottom' }
-            },
-            cutout: '60%',
-        }
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } }, cutout: '60%' }
     });
 
-    // Category doughnut
     new Chart(document.getElementById('categoryChart'), {
         type: 'doughnut',
         data: {
             labels: @json($categoryQuestions->pluck('name')),
             datasets: [{
                 data: @json($categoryQuestions->pluck('count')),
-                backgroundColor: [
-                    '#4f46e5', '#10b981', '#f59e0b', '#ef4444',
-                    '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16'
-                ],
+                backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16'],
                 borderWidth: 0,
             }]
         },
-        options: {
-            responsive: true,
-            plugins: {
-                
-                legend: { position: 'right' }
-            },
-            cutout: '55%',
-        }
+        options: { responsive: true, plugins: { legend: { position: 'right' } }, cutout: '55%' }
     });
 </script>
 @endpush

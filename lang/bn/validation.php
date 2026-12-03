@@ -1,0 +1,46 @@
+<?php
+
+return [
+    'required' => ':attribute ফিল্ড আবশ্যক।',
+    'email' => ':attribute একটি বৈধ ইমেইল ঠিকানা হতে হবে।',
+    'unique' => ':attribute ইতিমধ্যেই ব্যবহৃত হয়েছে।',
+    'min' => [
+        'string' => ':attribute কমপক্ষে :min অক্ষর হতে হবে।',
+        'numeric' => ':attribute কমপক্ষে :min হতে হবে।',
+        'array' => ':attribute কমপক্ষে :min টি আইটেম থাকতে হবে।',
+    ],
+    'max' => [
+        'string' => ':attribute :max অক্ষরের বেশি হতে পারবে না।',
+        'numeric' => ':attribute :max এর বেশি হতে পারবে না।',
+        'array' => ':attribute :max টির বেশি আইটেম থাকতে পারবে না।',
+    ],
+    'confirmed' => ':attribute নিশ্চিতকরণ মেলেনি।',
+    'exists' => 'নির্বাচিত :attribute সঠিক নয়।',
+    'integer' => ':attribute একটি পূর্ণসংখ্যা হতে হবে।',
+    'numeric' => ':attribute একটি সংখ্যা হতে হবে।',
+    'boolean' => ':attribute সত্য বা মিথ্যা হতে হবে।',
+    'in' => 'নির্বাচিত :attribute সঠিক নয়।',
+    'array' => ':attribute একটি অ্যারে হতে হবে।',
+    'url' => ':attribute একটি বৈধ URL হতে হবে।',
+
+    'attributes' => [
+        'name' => 'নাম',
+        'email' => 'ইমেইল',
+        'password' => 'পাসওয়ার্ড',
+        'phone' => 'ফোন',
+        'name_bn' => 'বাংলা নাম',
+        'name_en' => 'ইংরেজি নাম',
+        'slug' => 'স্লাগ',
+        'category_id' => 'বিষয়',
+        'level_id' => 'লেভেল',
+        'question_bn' => 'প্রশ্ন (বাংলা)',
+        'question_en' => 'প্রশ্ন (ইংরেজি)',
+        'option_bn' => 'অপশন (বাংলা)',
+        'option_en' => 'অপশন (ইংরেজি)',
+        'pass_mark' => 'পাস মার্ক',
+        'duration_minutes' => 'সময়কাল',
+        'marks' => 'মার্ক',
+        'serial' => 'ক্রম',
+        'status' => 'স্ট্যাটাস',
+    ],
+];

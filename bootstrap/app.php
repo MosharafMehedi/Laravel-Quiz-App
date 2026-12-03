@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => IsAdmin::class,
             'user' => IsUser::class,
         ]);
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+        ]);
         $middleware->appendToGroup('api', [
             \App\Http\Middleware\ApiLocale::class,
         ]);
