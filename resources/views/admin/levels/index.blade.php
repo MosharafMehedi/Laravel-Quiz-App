@@ -1,27 +1,26 @@
 @extends('layouts.admin')
 
-@section('title', 'Levels')
-@section('page_title', 'Levels')
+@section('title', __('messages.levels'))
+@section('page_title', __('messages.levels'))
 
 @section('content')
 
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
         <div>
-            <h5 class="mb-0 fw-bold">All Levels</h5>
-            <small class="text-muted">Total: {{ $levels->total() }}</small>
+            <h5 class="mb-0 fw-bold">{{ __('messages.levels') }}</h5>
+            <small class="text-muted">{{ __('messages.total') }}: {{ $levels->total() }}</small>
         </div>
         <a href="{{ route('admin.levels.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> Add Level
+            <i class="bi bi-plus-lg"></i> {{ __('messages.add_level') }}
         </a>
     </div>
 
     <div class="card-body">
-        {{-- Filter --}}
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-3">
                 <select name="category_id" class="form-select">
-                    <option value="">All Categories</option>
+                    <option value="">{{ __('messages.all') }} {{ __('messages.categories') }}</option>
                     @foreach($categories as $cat)
                         <option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>
                             {{ $cat->name_en }}
@@ -31,38 +30,37 @@
             </div>
             <div class="col-md-3">
                 <input type="text" name="search" value="{{ request('search') }}"
-                       class="form-control" placeholder="Search level name...">
+                       class="form-control" placeholder="{{ __('messages.search') }}...">
             </div>
             <div class="col-md-2">
                 <select name="status" class="form-select">
-                    <option value="">All Status</option>
-                    <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Active</option>
-                    <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Inactive</option>
+                    <option value="">{{ __('messages.all') }} {{ __('messages.status') }}</option>
+                    <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>{{ __('messages.active') }}</option>
+                    <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>{{ __('messages.inactive') }}</option>
                 </select>
             </div>
             <div class="col-md-4">
                 <button type="submit" class="btn btn-outline-primary">
-                    <i class="bi bi-search"></i> Filter
+                    <i class="bi bi-search"></i> {{ __('messages.filter') }}
                 </button>
-                <a href="{{ route('admin.levels.index') }}" class="btn btn-outline-secondary">Reset</a>
+                <a href="{{ route('admin.levels.index') }}" class="btn btn-outline-secondary">{{ __('messages.reset') }}</a>
             </div>
         </form>
 
-        {{-- Table --}}
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-light">
                     <tr>
                         <th width="60">#</th>
-                        <th>Category</th>
-                        <th>Level Name</th>
-                        <th width="70">Serial</th>
-                        <th width="90">Pass %</th>
-                        <th width="110">Duration</th>
-                        <th width="100">Questions</th>
-                        <th width="110">Negative</th>
-                        <th width="100">Status</th>
-                        <th width="150" class="text-end">Actions</th>
+                        <th>{{ __('messages.category') }}</th>
+                        <th>{{ __('messages.name') }}</th>
+                        <th width="70">{{ __('messages.serial') }}</th>
+                        <th width="90">{{ __('messages.pass_mark') }}</th>
+                        <th width="110">{{ __('messages.duration') }}</th>
+                        <th width="100">{{ __('messages.questions') }}</th>
+                        <th width="110">{{ __('messages.negative_marking') }}</th>
+                        <th width="100">{{ __('messages.status') }}</th>
+                        <th width="150" class="text-end">{{ __('messages.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -80,7 +78,7 @@
                             </td>
                             <td>{{ $level->serial }}</td>
                             <td>{{ $level->pass_mark }}%</td>
-                            <td>{{ $level->duration_minutes }} min</td>
+                            <td>{{ $level->duration_minutes }} {{ __('messages.minutes') }}</td>
                             <td>
                                 <span class="badge bg-info-subtle text-info-emphasis">
                                     {{ $level->questions()->count() }}
@@ -92,27 +90,25 @@
                                         -{{ $level->negative_marks_per_wrong }}
                                     </span>
                                 @else
-                                    <span class="text-muted small">None</span>
+                                    <span class="text-muted small">—</span>
                                 @endif
                             </td>
                             <td>
                                 @if($level->status)
-                                    <span class="badge bg-success-subtle text-success-emphasis">Active</span>
+                                    <span class="badge bg-success-subtle text-success-emphasis">{{ __('messages.active') }}</span>
                                 @else
-                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">Inactive</span>
+                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('messages.inactive') }}</span>
                                 @endif
                             </td>
                             <td class="text-end">
                                 <a href="{{ route('admin.levels.edit', $level) }}"
-                                   class="btn btn-sm btn-outline-primary" title="Edit">
+                                   class="btn btn-sm btn-outline-primary" title="{{ __('messages.edit') }}">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <form action="{{ route('admin.levels.destroy', $level) }}" method="POST"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Delete this level? All questions under it will also be removed.');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <form action="{{ route('admin.levels.destroy', $level) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('{{ __('messages.delete') }}?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="{{ __('messages.delete') }}">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </form>
@@ -122,7 +118,7 @@
                         <tr>
                             <td colspan="10" class="text-center text-muted py-4">
                                 <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                                No levels found. Create one to get started.
+                                {{ __('messages.no_data') }}
                             </td>
                         </tr>
                     @endforelse

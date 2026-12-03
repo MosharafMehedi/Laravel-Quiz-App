@@ -100,6 +100,14 @@ return [
     'negative_marks_per_wrong' => 'Negative Marks per Wrong',
     'total_marks' => 'Total Marks',
     'duration_minutes' => 'Duration (minutes)',
+    'main' => 'Main',
+    'settings' => 'Settings',
+    'app_name' => 'Quiz App',
+    'my_activity' => 'My Activity',
+    'pass_fail' => 'Pass/Fail',
+    'attempts_7days' => 'Recent 7 Days Attempts',
+    'questions_by_category' => 'Questions by Category',
+    'users_7days' => 'Users in Last 7 Days',
 
     // Messages
     'no_data' => 'No data',

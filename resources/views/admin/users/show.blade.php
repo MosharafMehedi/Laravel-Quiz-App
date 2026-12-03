@@ -1,18 +1,17 @@
 @extends('layouts.admin')
 
-@section('title', 'User Detail')
-@section('page_title', 'User Detail')
+@section('title', __('messages.users') . ' — ' . $user->name)
+@section('page_title', __('messages.users') . ' — ' . $user->name)
 
 @section('content')
 
 <div class="mb-3">
     <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-outline-secondary">
-        <i class="bi bi-arrow-left"></i> Back to Users
+        <i class="bi bi-arrow-left"></i> {{ __('messages.back') }}
     </a>
 </div>
 
 <div class="row g-3">
-    {{-- Profile Card --}}
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm">
             <div class="card-body text-center py-4">
@@ -28,41 +27,40 @@
                     <span class="badge bg-primary-subtle text-primary-emphasis">User</span>
                 @endif
                 <span class="badge bg-{{ $user->status ? 'success' : 'secondary' }}-subtle text-{{ $user->status ? 'success' : 'secondary' }}-emphasis">
-                    {{ $user->status ? 'Active' : 'Banned' }}
+                    {{ $user->status ? __('messages.active') : 'Banned' }}
                 </span>
                 <hr>
                 <div class="row text-start small">
-                    <div class="col-6 text-muted">Phone</div>
+                    <div class="col-6 text-muted">{{ __('messages.phone') }}</div>
                     <div class="col-6 text-end">{{ $user->phone ?? '—' }}</div>
-                    <div class="col-6 text-muted">Joined</div>
+                    <div class="col-6 text-muted">{{ __('messages.date') }}</div>
                     <div class="col-6 text-end">{{ $user->created_at->format('d M, Y') }}</div>
-                    <div class="col-6 text-muted">Total Attempts</div>
+                    <div class="col-6 text-muted">{{ __('messages.attempts') }}</div>
                     <div class="col-6 text-end">{{ $user->quizAttempts->count() }}</div>
                 </div>
             </div>
         </div>
 
-        {{-- Manual Unlock --}}
         @unless($user->isAdmin())
             <div class="card border-0 shadow-sm mt-3">
-                <div class="card-header bg-white fw-bold">Manual Level Unlock</div>
+                <div class="card-header bg-white fw-bold">{{ __('messages.manual') }} — {{ __('messages.level') }}</div>
                 <div class="card-body">
                     <form action="{{ route('admin.users.manualUnlock', $user) }}" method="POST">
                         @csrf
-                        <label class="form-label small">Select Level</label>
+                        <label class="form-label small">{{ __('messages.level') }}</label>
                         <select name="level_id" class="form-select mb-2" required>
-                            <option value="">— Choose a Level —</option>
+                            <option value="">{{ __('messages.select_level') }}</option>
                             @foreach($categories as $cat)
                                 <optgroup label="{{ $cat->name_en }}">
                                     @foreach($cat->levels as $lvl)
-                                        <option value="{{ $lvl->id }}">{{ $lvl->name_en }} (Serial: {{ $lvl->serial }})</option>
+                                        <option value="{{ $lvl->id }}">{{ $lvl->name_en }} ({{ $lvl->serial }})</option>
                                     @endforeach
                                 </optgroup>
                             @endforeach
                         </select>
                         <button type="submit" class="btn btn-warning btn-sm w-100"
-                                onclick="return confirm('Manually unlock this level?');">
-                            <i class="bi bi-unlock"></i> Unlock
+                                onclick="return confirm('?');">
+                            <i class="bi bi-unlock"></i> {{ __('messages.unlocked') }}
                         </button>
                     </form>
                 </div>
@@ -70,44 +68,40 @@
         @endunless
     </div>
 
-    {{-- Progress + Attempts --}}
     <div class="col-lg-8">
-        {{-- Progress --}}
         <div class="card border-0 shadow-sm mb-3">
-            <div class="card-header bg-white fw-bold">Level Progress</div>
+            <div class="card-header bg-white fw-bold">{{ __('messages.progress') }}</div>
             <div class="card-body">
                 @forelse($progress as $catName => $items)
                     <h6 class="fw-bold text-primary mb-2">{{ $catName }}</h6>
                     <div class="d-flex flex-wrap gap-2 mb-3">
                         @foreach($items->sortBy('level.serial') as $p)
-                            <span class="badge {{ $p->is_unlocked ? 'bg-success' : 'bg-secondary' }}"
-                                  title="{{ $p->is_unlocked ? 'Unlocked by '.$p->unlocked_by : 'Locked' }}">
+                            <span class="badge {{ $p->is_unlocked ? 'bg-success' : 'bg-secondary' }}">
                                 {{ $p->level->name_en }}
                                 @if($p->is_unlocked)
-                                    ✓ (Best: {{ $p->best_score }})
+                                    ✓ ({{ __('messages.best') }}: {{ $p->best_score }})
                                 @endif
                             </span>
                         @endforeach
                     </div>
                 @empty
-                    <p class="text-muted small mb-0">No progress records yet.</p>
+                    <p class="text-muted small mb-0">{{ __('messages.no_data') }}</p>
                 @endforelse
             </div>
         </div>
 
-        {{-- Attempts --}}
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-bold">Attempt History</div>
+            <div class="card-header bg-white fw-bold">{{ __('messages.attempt_history') }}</div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Level</th>
-                                <th>Score</th>
-                                <th>Correct/Wrong/Skip</th>
-                                <th>Status</th>
-                                <th>Date</th>
+                                <th>{{ __('messages.level') }}</th>
+                                <th>{{ __('messages.score') }}</th>
+                                <th>{{ __('messages.correct') }} / {{ __('messages.wrong') }} / {{ __('messages.skipped') }}</th>
+                                <th>{{ __('messages.status') }}</th>
+                                <th>{{ __('messages.date') }}</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -134,16 +128,13 @@
                                     </td>
                                     <td><small>{{ $a->started_at?->format('d M, Y H:i') ?? '—' }}</small></td>
                                     <td>
-                                        <a href="{{ route('admin.attempts.show', $a) }}"
-                                           class="btn btn-sm btn-outline-primary">
+                                        <a href="{{ route('admin.attempts.show', $a) }}" class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-eye"></i>
                                         </a>
                                     </td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="6" class="text-center text-muted py-4">No attempts yet.</td>
-                                </tr>
+                                <tr><td colspan="6" class="text-center text-muted py-4">{{ __('messages.no_data') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>

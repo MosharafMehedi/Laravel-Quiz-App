@@ -1,18 +1,15 @@
 @extends('layouts.admin')
 
-@section('title', 'Import Sources')
-@section('page_title', 'Import Sources')
+@section('title', __('messages.import_sources'))
+@section('page_title', __('messages.import_sources'))
 
 @section('content')
 
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-        <div>
-            <h5 class="mb-0 fw-bold">Import Sources</h5>
-            <small class="text-muted">External APIs যেখান থেকে কুইজ ডেটা আসবে</small>
-        </div>
+        <h5 class="mb-0 fw-bold">{{ __('messages.import_sources') }}</h5>
         <a href="{{ route('admin.import-sources.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> Add Source
+            <i class="bi bi-plus-lg"></i> {{ __('messages.add') }}
         </a>
     </div>
     <div class="card-body">
@@ -28,12 +25,12 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
+                        <th>{{ __('messages.name') }}</th>
                         <th>URL</th>
-                        <th>Status</th>
-                        <th>Last Synced</th>
-                        <th>Last Result</th>
-                        <th width="220" class="text-end">Actions</th>
+                        <th>{{ __('messages.status') }}</th>
+                        <th>{{ __('messages.date') }}</th>
+                        <th>{{ __('messages.status') }}</th>
+                        <th width="220" class="text-end">{{ __('messages.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,14 +41,14 @@
                             <td><code class="small">{{ $s->fullUrl() }}</code></td>
                             <td>
                                 <span class="badge bg-{{ $s->status ? 'success' : 'secondary' }}-subtle text-{{ $s->status ? 'success' : 'secondary' }}-emphasis">
-                                    {{ $s->status ? 'Active' : 'Inactive' }}
+                                    {{ $s->status ? __('messages.active') : __('messages.inactive') }}
                                 </span>
                             </td>
                             <td>
                                 @if($s->last_synced_at)
                                     <small>{{ $s->last_synced_at->format('d M, Y H:i') }}</small>
                                 @else
-                                    <small class="text-muted">Never</small>
+                                    <small class="text-muted">—</small>
                                 @endif
                             </td>
                             <td>
@@ -66,29 +63,26 @@
                             <td class="text-end">
                                 <form action="{{ route('admin.import-sources.run', $s) }}" method="POST" class="d-inline">
                                     @csrf
-                                    <button class="btn btn-sm btn-success" onclick="return confirm('Run import now?')">
-                                        <i class="bi bi-play-fill"></i> Import
+                                    <button class="btn btn-sm btn-success" onclick="return confirm('?')">
+                                        <i class="bi bi-play-fill"></i> {{ __('messages.import_sources') }}
                                     </button>
                                 </form>
                                 <a href="{{ route('admin.import-sources.edit', $s) }}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <form action="{{ route('admin.import-sources.destroy', $s) }}" method="POST" class="d-inline"
-                                      onsubmit="return confirm('Delete this source?')">
+                                      onsubmit="return confirm('{{ __('messages.delete') }}?')">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                                 </form>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">
-                            কোনো source নেই। Add Source দিয়ে শুরু করুন।
-                        </td></tr>
+                        <tr><td colspan="7" class="text-center text-muted py-4">{{ __('messages.no_data') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        
 
         <div class="mt-3">{{ $sources->links() }}</div>
     </div>

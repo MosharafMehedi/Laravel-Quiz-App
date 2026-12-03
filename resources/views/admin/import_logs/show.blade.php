@@ -1,13 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'Import Log Detail')
-@section('page_title', 'Import Log #' . $importLog->id)
+@section('title', __('messages.import_logs') . ' #' . $importLog->id)
+@section('page_title', __('messages.import_logs') . ' #' . $importLog->id)
 
 @section('content')
 
 <div class="mb-3">
     <a href="{{ route('admin.import-logs.index') }}" class="btn btn-sm btn-outline-secondary">
-        <i class="bi bi-arrow-left"></i> Back to Logs
+        <i class="bi bi-arrow-left"></i> {{ __('messages.back') }}
     </a>
 </div>
 
@@ -15,7 +15,7 @@
     <div class="col-md-4">
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-                <h6 class="text-muted small">Source</h6>
+                <h6 class="text-muted small">{{ __('messages.import_sources') }}</h6>
                 <div class="fw-bold">{{ $importLog->source->name ?? '—' }}</div>
                 <small class="text-muted"><code>{{ $importLog->source->fullUrl() ?? '' }}</code></small>
             </div>
@@ -24,7 +24,7 @@
     <div class="col-md-4">
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-                <h6 class="text-muted small">Status</h6>
+                <h6 class="text-muted small">{{ __('messages.status') }}</h6>
                 <span class="badge bg-{{ $importLog->status === 'success' ? 'success' : ($importLog->status === 'running' ? 'warning' : 'danger') }}-subtle fs-6">
                     {{ ucfirst($importLog->status) }}
                 </span>
@@ -37,37 +37,41 @@
     <div class="col-md-4">
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-                <h6 class="text-muted small">Triggered By</h6>
+                <h6 class="text-muted small">{{ __('messages.actions') }}</h6>
                 <div class="fw-bold">{{ ucfirst($importLog->triggered_by) }}</div>
                 @if($importLog->user)
                     <small class="text-muted">{{ $importLog->user->name }}</small>
                 @endif
-                <br><small class="text-muted">Duration: {{ $importLog->duration_seconds }}s</small>
+                <br><small class="text-muted">{{ __('messages.duration') }}: {{ $importLog->duration_seconds }}s</small>
             </div>
         </div>
     </div>
 </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white"><h5 class="mb-0 fw-bold">Counts</h5></div>
+    <div class="card-header bg-white"><h5 class="mb-0 fw-bold">{{ __('messages.total') }}</h5></div>
     <div class="card-body">
         <table class="table table-bordered">
             <thead class="table-light">
-                <tr><th>Entity</th><th>Created</th><th>Skipped</th></tr>
+                <tr>
+                    <th>{{ __('messages.category') }}</th>
+                    <th>{{ __('messages.add') }}</th>
+                    <th>{{ __('messages.skip') }}</th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Categories</td>
+                    <td>{{ __('messages.categories') }}</td>
                     <td><strong class="text-success">{{ $importLog->categories_created }}</strong></td>
                     <td><strong class="text-secondary">{{ $importLog->categories_skipped }}</strong></td>
                 </tr>
                 <tr>
-                    <td>Levels</td>
+                    <td>{{ __('messages.levels') }}</td>
                     <td><strong class="text-success">{{ $importLog->levels_created }}</strong></td>
                     <td><strong class="text-secondary">{{ $importLog->levels_skipped }}</strong></td>
                 </tr>
                 <tr>
-                    <td>Questions</td>
+                    <td>{{ __('messages.questions') }}</td>
                     <td><strong class="text-success">{{ $importLog->questions_created }}</strong></td>
                     <td><strong class="text-secondary">{{ $importLog->questions_skipped }}</strong></td>
                 </tr>
@@ -75,8 +79,8 @@
         </table>
 
         <div class="text-muted small">
-            Started: {{ $importLog->started_at?->format('d M, Y H:i:s') }} |
-            Completed: {{ $importLog->completed_at?->format('d M, Y H:i:s') }}
+            {{ __('messages.date') }}: {{ $importLog->started_at?->format('d M, Y H:i:s') }} |
+            {{ __('messages.completed') }}: {{ $importLog->completed_at?->format('d M, Y H:i:s') }}
         </div>
     </div>
 </div>

@@ -100,6 +100,22 @@ return [
     'negative_marks_per_wrong' => 'প্রতি ভুলে নেগেটিভ মার্ক',
     'total_marks' => 'মোট মার্ক',
     'duration_minutes' => 'সময় (মিনিট)',
+    'main' => 'প্রধান',
+    'settings' => 'সেটিংস',
+    'app_name' => 'কুইজ অ্যাপ',
+    'my_activity' => 'আমার কার্যক্রম',
+    'pass_fail' => 'পাস/ফেল',
+    'attempts_7days' => 'সর্বশেষ ৭ দিনের প্রয়াস',
+    'questions_by_category' => 'বিষয় অনুযায়ী প্রশ্ন',
+    'users_7days' => 'সর্বশেষ ৭ দিনের ব্যবহারকারী',
+    'add_user' => 'ব্যবহারকারী যোগ করুন',
+    'add_category' => 'বিষয় যোগ করুন',
+    'add_level' => 'লেভেল যোগ করুন',
+    'add_question' => 'প্রশ্ন যোগ করুন',
+    'view_all' => 'সব দেখুন',
+    'total' => 'মোট',
+    'date' => 'তারিখ',
+
 
     // Messages
     'no_data' => 'কোনো ডেটা নেই',

@@ -28,7 +28,6 @@ class CategoryController extends Controller
         }
 
         $categories = $query->orderBy('serial')->paginate(10)->withQueryString();
-
         return view('admin.categories.index', compact('categories'));
     }
 
@@ -40,7 +39,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name_bn' => 'required|string|max:255',
+            'name_bn' => 'nullable|string|max:255',
             'name_en' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug',
             'icon' => 'nullable|string|max:255',
@@ -50,6 +49,8 @@ class CategoryController extends Controller
             'status' => 'required|boolean',
         ]);
 
+        // Fallback: name_bn empty হলে name_en use হবে
+        $validated['name_bn'] = $validated['name_bn'] ?: $validated['name_en'];
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name_en']);
 
         Category::create($validated);
@@ -66,7 +67,7 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'name_bn' => 'required|string|max:255',
+            'name_bn' => 'nullable|string|max:255',
             'name_en' => 'required|string|max:255',
             'slug' => [
                 'nullable', 'string', 'max:255',
@@ -79,6 +80,7 @@ class CategoryController extends Controller
             'status' => 'required|boolean',
         ]);
 
+        $validated['name_bn'] = $validated['name_bn'] ?: $validated['name_en'];
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name_en']);
 
         $category->update($validated);
@@ -91,11 +93,9 @@ class CategoryController extends Controller
     {
         if ($category->levels()->count() > 0) {
             return redirect()->route('admin.categories.index')
-                ->with('error', 'Cannot delete: This category has levels. Delete levels first.');
+                ->with('error', 'Cannot delete: This category has levels.');
         }
-
         $category->delete();
-
         return redirect()->route('admin.categories.index')
             ->with('success', 'Category deleted successfully.');
     }

@@ -62,16 +62,16 @@ class QuestionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'level_id' => 'required|exists:levels,id',
-            'question_bn' => 'required|string',
-            'question_en' => 'required|string',
-            'marks' => 'required|numeric|min:0.01',
-            'status' => 'required|boolean',
-            'options' => 'required|array|min:2|max:6',
-            'options.*.option_bn' => 'required|string|max:500',
-            'options.*.option_en' => 'required|string|max:500',
-            'correct_index' => 'required|integer|min:0',
-        ]);
+        'level_id' => 'required|exists:levels,id',
+        'question_bn' => 'nullable|string',
+        'question_en' => 'required|string',
+        'marks' => 'required|numeric|min:0.01',
+        'status' => 'required|boolean',
+        'options' => 'required|array|min:2|max:6',
+        'options.*.option_bn' => 'nullable|string|max:500',
+        'options.*.option_en' => 'required|string|max:500',
+        'correct_index' => 'required|integer|min:0',
+    ]);
 
         DB::transaction(function () use ($validated) {
             $question = Question::create([
@@ -111,16 +111,16 @@ class QuestionController extends Controller
     public function update(Request $request, Question $question)
     {
         $validated = $request->validate([
-            'level_id' => 'required|exists:levels,id',
-            'question_bn' => 'required|string',
-            'question_en' => 'required|string',
-            'marks' => 'required|numeric|min:0.01',
-            'status' => 'required|boolean',
-            'options' => 'required|array|min:2|max:6',
-            'options.*.option_bn' => 'required|string|max:500',
-            'options.*.option_en' => 'required|string|max:500',
-            'correct_index' => 'required|integer|min:0',
-        ]);
+        'level_id' => 'required|exists:levels,id',
+        'question_bn' => 'nullable|string',
+        'question_en' => 'required|string',
+        'marks' => 'required|numeric|min:0.01',
+        'status' => 'required|boolean',
+        'options' => 'required|array|min:2|max:6',
+        'options.*.option_bn' => 'nullable|string|max:500',
+        'options.*.option_en' => 'required|string|max:500',
+        'correct_index' => 'required|integer|min:0',
+    ]);
 
         DB::transaction(function () use ($validated, $question) {
             $oldLevelId = $question->level_id;

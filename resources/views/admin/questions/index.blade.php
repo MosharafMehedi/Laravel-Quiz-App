@@ -1,27 +1,26 @@
 @extends('layouts.admin')
 
-@section('title', 'Questions')
-@section('page_title', 'Questions')
+@section('title', __('messages.questions'))
+@section('page_title', __('messages.questions'))
 
 @section('content')
 
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
         <div>
-            <h5 class="mb-0 fw-bold">All Questions</h5>
-            <small class="text-muted">Total: {{ $questions->total() }}</small>
+            <h5 class="mb-0 fw-bold">{{ __('messages.questions') }}</h5>
+            <small class="text-muted">{{ __('messages.total') }}: {{ $questions->total() }}</small>
         </div>
         <a href="{{ route('admin.questions.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> Add Question
+            <i class="bi bi-plus-lg"></i> {{ __('messages.add_question') }}
         </a>
     </div>
 
     <div class="card-body">
-        {{-- Filter --}}
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-3">
                 <select name="category_id" id="filter_category" class="form-select">
-                    <option value="">All Categories</option>
+                    <option value="">{{ __('messages.all') }} {{ __('messages.categories') }}</option>
                     @foreach($categories as $cat)
                         <option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>
                             {{ $cat->name_en }}
@@ -31,39 +30,38 @@
             </div>
             <div class="col-md-3">
                 <select name="level_id" id="filter_level" class="form-select">
-                    <option value="">All Levels</option>
+                    <option value="">{{ __('messages.all') }} {{ __('messages.levels') }}</option>
                     @foreach($levels as $lvl)
                         <option value="{{ $lvl->id }}" {{ request('level_id') == $lvl->id ? 'selected' : '' }}>
-                            {{ $lvl->name_en }} ({{ $lvl->category->name_en }})
+                            {{ $lvl->name_en }}
                         </option>
                     @endforeach
                 </select>
             </div>
             <div class="col-md-2">
                 <select name="status" class="form-select">
-                    <option value="">All Status</option>
-                    <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Active</option>
-                    <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Inactive</option>
+                    <option value="">{{ __('messages.all') }} {{ __('messages.status') }}</option>
+                    <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>{{ __('messages.active') }}</option>
+                    <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>{{ __('messages.inactive') }}</option>
                 </select>
             </div>
             <div class="col-md-4">
-                <button class="btn btn-outline-primary"><i class="bi bi-search"></i> Filter</button>
-                <a href="{{ route('admin.questions.index') }}" class="btn btn-outline-secondary">Reset</a>
+                <button class="btn btn-outline-primary"><i class="bi bi-search"></i> {{ __('messages.filter') }}</button>
+                <a href="{{ route('admin.questions.index') }}" class="btn btn-outline-secondary">{{ __('messages.reset') }}</a>
             </div>
         </form>
 
-        {{-- Table --}}
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-light">
                     <tr>
                         <th width="60">#</th>
-                        <th>Question</th>
-                        <th width="170">Category / Level</th>
-                        <th width="80">Marks</th>
-                        <th width="90">Options</th>
-                        <th width="90">Status</th>
-                        <th width="150" class="text-end">Actions</th>
+                        <th>{{ __('messages.question') }}</th>
+                        <th width="170">{{ __('messages.category') }} / {{ __('messages.level') }}</th>
+                        <th width="80">{{ __('messages.marks') }}</th>
+                        <th width="90">{{ __('messages.options') }}</th>
+                        <th width="90">{{ __('messages.status') }}</th>
+                        <th width="150" class="text-end">{{ __('messages.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -83,35 +81,34 @@
                             </td>
                             <td>{{ $q->marks }}</td>
                             <td>
-                                <span class="badge bg-info-subtle text-info-emphasis">
-                                    {{ $q->options->count() }}
-                                </span>
+                                <span class="badge bg-info-subtle text-info-emphasis">{{ $q->options->count() }}</span>
                             </td>
                             <td>
                                 @if($q->status)
-                                    <span class="badge bg-success-subtle text-success-emphasis">Active</span>
+                                    <span class="badge bg-success-subtle text-success-emphasis">{{ __('messages.active') }}</span>
                                 @else
-                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">Inactive</span>
+                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('messages.inactive') }}</span>
                                 @endif
                             </td>
                             <td class="text-end">
                                 <a href="{{ route('admin.questions.edit', $q) }}"
-                                   class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                                <form action="{{ route('admin.questions.destroy', $q) }}" method="POST"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Delete this question and all its options?');">
+                                   class="btn btn-sm btn-outline-primary" title="{{ __('messages.edit') }}">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="{{ route('admin.questions.destroy', $q) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('{{ __('messages.delete') }}?');">
                                     @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="{{ __('messages.delete') }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center text-muted py-4">
-                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                                No questions found.
-                            </td>
-                        </tr>
+                        <tr><td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            {{ __('messages.no_data') }}
+                        </td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -125,24 +122,18 @@
 
 @push('scripts')
 <script>
-    // Dependent dropdown: category → levels (filter form)
     document.getElementById('filter_category').addEventListener('change', function () {
         const catId = this.value;
         const levelSelect = document.getElementById('filter_level');
-
-        levelSelect.innerHTML = '<option value="">All Levels</option>';
-
+        levelSelect.innerHTML = '<option value="">{{ __('messages.all') }} {{ __('messages.levels') }}</option>';
         if (!catId) return;
-
-        fetch(`/admin/levels-by-category/${catId}`, {
-            headers: { 'Accept': 'application/json' }
-        })
+        fetch(`/admin/levels-by-category/${catId}`, { headers: { 'Accept': 'application/json' } })
         .then(res => res.json())
         .then(data => {
             data.forEach(lvl => {
                 const opt = document.createElement('option');
                 opt.value = lvl.id;
-                opt.textContent = `${lvl.name_en} (Serial: ${lvl.serial})`;
+                opt.textContent = `${lvl.name_en} (${lvl.serial})`;
                 levelSelect.appendChild(opt);
             });
         });

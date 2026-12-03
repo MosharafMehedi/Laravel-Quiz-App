@@ -1,13 +1,13 @@
 @extends('layouts.user')
 
-@section('title', 'My Progress')
-@section('page_title', 'My Progress')
+@section('title', __('messages.my_progress'))
+@section('page_title', __('messages.my_progress'))
 
 @section('content')
 
 <div class="mb-4">
-    <h2 class="h3 fw-bold mb-1">আমার অগ্রগতি</h2>
-    <p class="text-muted mb-0">প্রতিটি বিষয়ে level-by-level আপনার অবস্থা</p>
+    <h2 class="h3 fw-bold mb-1">{{ __('messages.my_progress') }}</h2>
+    <p class="text-muted mb-0">{{ __('messages.progress_subtitle') }}</p>
 </div>
 
 @forelse($data as $catData)
@@ -24,12 +24,12 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th width="80">Level</th>
-                                <th>Name</th>
-                                <th width="200">Progress</th>
-                                <th width="120">Best Score</th>
-                                <th width="100">Attempts</th>
-                                <th width="100">Status</th>
+                                <th width="80">{{ __('messages.level_col') }}</th>
+                                <th>{{ __('messages.name') }}</th>
+                                <th width="200">{{ __('messages.progress') }}</th>
+                                <th width="120">{{ __('messages.best_score') }}</th>
+                                <th width="100">{{ __('messages.attempts') }}</th>
+                                <th width="100">{{ __('messages.status') }}</th>
                                 <th width="120"></th>
                             </tr>
                         </thead>
@@ -47,42 +47,39 @@
                                             <div class="progress-bar bg-{{ $row->passed ? 'success' : 'primary' }}"
                                                  style="width: {{ min(100, $row->percent) }}%;"></div>
                                         </div>
-                                        <small class="text-muted">{{ $row->percent }}% (pass: {{ $row->level->pass_mark }}%)</small>
+                                        <small class="text-muted">{{ $row->percent }}% ({{ __('messages.pass_mark_short') }}: {{ $row->level->pass_mark }}%)</small>
                                     </td>
                                     <td>
                                         <strong>{{ $row->best_score }}</strong>
                                         <small class="text-muted">/ {{ $row->total_marks }}</small>
                                     </td>
                                     <td>
-                                        <span class="badge bg-info-subtle text-info-emphasis">
-                                            {{ $row->attempt_count }}
-                                        </span>
+                                        <span class="badge bg-info-subtle text-info-emphasis">{{ $row->attempt_count }}</span>
                                     </td>
                                     <td>
                                         @if(!$row->is_unlocked)
                                             <span class="badge bg-secondary-subtle text-secondary-emphasis">
-                                                <i class="bi bi-lock-fill"></i> Locked
+                                                <i class="bi bi-lock-fill"></i> {{ __('messages.locked_badge') }}
                                             </span>
                                         @elseif($row->passed)
                                             <span class="badge bg-success-subtle text-success-emphasis">
-                                                <i class="bi bi-trophy-fill"></i> Passed
+                                                <i class="bi bi-trophy-fill"></i> {{ __('messages.passed_badge') }}
                                             </span>
                                         @elseif($row->attempt_count > 0)
-                                            <span class="badge bg-warning-subtle text-warning-emphasis">In Progress</span>
+                                            <span class="badge bg-warning-subtle text-warning-emphasis">{{ __('messages.in_progress_badge') }}</span>
                                         @else
                                             <span class="badge bg-primary-subtle text-primary-emphasis">
-                                                <i class="bi bi-unlock-fill"></i> Unlocked
+                                                <i class="bi bi-unlock-fill"></i> {{ __('messages.unlocked_badge') }}
                                             </span>
                                         @endif
                                     </td>
                                     <td class="text-end">
                                         @if($row->is_unlocked)
-                                            <a href="{{ route('user.levels.start', $row->level) }}"
-                                               class="btn btn-sm btn-outline-primary">
-                                                {{ $row->attempt_count > 0 ? 'Retake' : 'Start' }}
+                                            <a href="{{ route('user.levels.start', $row->level) }}" class="btn btn-sm btn-outline-primary">
+                                                {{ $row->attempt_count > 0 ? __('messages.retake_quiz') : __('messages.start_quiz') }}
                                             </a>
                                         @else
-                                            <button class="btn btn-sm btn-secondary" disabled>Locked</button>
+                                            <button class="btn btn-sm btn-secondary" disabled>{{ __('messages.locked') }}</button>
                                         @endif
                                     </td>
                                 </tr>
@@ -97,7 +94,7 @@
     <div class="card border-0 shadow-sm text-center py-5">
         <div class="card-body">
             <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
-            <p class="text-muted mb-0">এখনো কোনো category/level নেই।</p>
+            <p class="text-muted mb-0">{{ __('messages.no_data') }}</p>
         </div>
     </div>
 @endforelse

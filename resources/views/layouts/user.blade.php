@@ -129,7 +129,7 @@
                 <h1 class="page-title">@yield('page_title', __('messages.dashboard'))</h1>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ route('lang.switch', 'bn') }}" class="btn btn-outline-secondary lang-btn {{ app()->getLocale() === 'bn' ? 'active' : '' }}">{{ __('messages.bangla') }}</a>
+                <a href="{{ route('lang.switch', 'bn') }}" class="btn btn-outline-secondary lang-btn {{ app()->getLocale() === 'bn' ? 'active' : '' }}">BN</a>
                 <a href="{{ route('lang.switch', 'en') }}" class="btn btn-outline-secondary lang-btn {{ app()->getLocale() === 'en' ? 'active' : '' }}">EN</a>
                 <div class="dropdown">
                     <a href="#" class="user-badge dropdown-toggle" data-bs-toggle="dropdown">

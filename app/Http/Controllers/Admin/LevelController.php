@@ -14,27 +14,14 @@ class LevelController extends Controller
     {
         $query = Level::with('category');
 
-        if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
-        }
-
+        if ($request->filled('category_id')) $query->where('category_id', $request->category_id);
         if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name_bn', 'like', "%{$search}%")
-                  ->orWhere('name_en', 'like', "%{$search}%");
-            });
+            $s = $request->search;
+            $query->where(fn ($q) => $q->where('name_bn', 'like', "%{$s}%")->orWhere('name_en', 'like', "%{$s}%"));
         }
+        if ($request->filled('status')) $query->where('status', $request->status);
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        $levels = $query->orderBy('category_id')
-            ->orderBy('serial')
-            ->paginate(15)
-            ->withQueryString();
-
+        $levels = $query->orderBy('category_id')->orderBy('serial')->paginate(15)->withQueryString();
         $categories = Category::orderBy('serial')->get();
 
         return view('admin.levels.index', compact('levels', 'categories'));
@@ -44,7 +31,6 @@ class LevelController extends Controller
     {
         $categories = Category::active()->orderBy('serial')->get();
         $selectedCategory = $request->category_id;
-
         return view('admin.levels.create', compact('categories', 'selectedCategory'));
     }
 
@@ -52,13 +38,11 @@ class LevelController extends Controller
     {
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name_bn' => 'required|string|max:255',
+            'name_bn' => 'nullable|string|max:255',
             'name_en' => 'required|string|max:255',
             'serial' => [
                 'required', 'integer', 'min:1',
-                Rule::unique('levels', 'serial')->where(function ($query) use ($request) {
-                    return $query->where('category_id', $request->category_id);
-                }),
+                Rule::unique('levels', 'serial')->where(fn ($q) => $q->where('category_id', $request->category_id)),
             ],
             'pass_mark' => 'required|integer|min:0|max:100',
             'duration_minutes' => 'required|integer|min:1',
@@ -69,16 +53,13 @@ class LevelController extends Controller
             'status' => 'required|boolean',
         ]);
 
-        if (!$validated['negative_marking_enabled']) {
-            $validated['negative_marks_per_wrong'] = 0;
-        }
-
+        $validated['name_bn'] = $validated['name_bn'] ?: $validated['name_en'];
+        if (!$validated['negative_marking_enabled']) $validated['negative_marks_per_wrong'] = 0;
         $validated['total_marks'] = $validated['total_marks'] ?? 0;
 
         Level::create($validated);
 
-        return redirect()->route('admin.levels.index')
-            ->with('success', 'Level created successfully.');
+        return redirect()->route('admin.levels.index')->with('success', 'Level created successfully.');
     }
 
     public function edit(Level $level)
@@ -91,14 +72,12 @@ class LevelController extends Controller
     {
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name_bn' => 'required|string|max:255',
+            'name_bn' => 'nullable|string|max:255',
             'name_en' => 'required|string|max:255',
             'serial' => [
                 'required', 'integer', 'min:1',
                 Rule::unique('levels', 'serial')
-                    ->where(function ($query) use ($request) {
-                        return $query->where('category_id', $request->category_id);
-                    })
+                    ->where(fn ($q) => $q->where('category_id', $request->category_id))
                     ->ignore($level->id),
             ],
             'pass_mark' => 'required|integer|min:0|max:100',
@@ -110,28 +89,22 @@ class LevelController extends Controller
             'status' => 'required|boolean',
         ]);
 
-        if (!$validated['negative_marking_enabled']) {
-            $validated['negative_marks_per_wrong'] = 0;
-        }
-
+        $validated['name_bn'] = $validated['name_bn'] ?: $validated['name_en'];
+        if (!$validated['negative_marking_enabled']) $validated['negative_marks_per_wrong'] = 0;
         $validated['total_marks'] = $validated['total_marks'] ?? 0;
 
         $level->update($validated);
 
-        return redirect()->route('admin.levels.index')
-            ->with('success', 'Level updated successfully.');
+        return redirect()->route('admin.levels.index')->with('success', 'Level updated successfully.');
     }
 
     public function destroy(Level $level)
     {
         if ($level->attempts()->count() > 0) {
             return redirect()->route('admin.levels.index')
-                ->with('error', 'Cannot delete: This level has attempts. Students attempted it.');
+                ->with('error', 'Cannot delete: This level has attempts.');
         }
-
         $level->delete();
-
-        return redirect()->route('admin.levels.index')
-            ->with('success', 'Level deleted successfully.');
+        return redirect()->route('admin.levels.index')->with('success', 'Level deleted successfully.');
     }
 }

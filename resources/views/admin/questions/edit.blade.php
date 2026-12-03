@@ -1,25 +1,23 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Question')
-@section('page_title', 'Edit Question')
+@section('title', __('messages.edit_question'))
+@section('page_title', __('messages.edit_question'))
 
 @section('content')
 
 <div class="row">
     <div class="col-lg-10 mx-auto">
         <form action="{{ route('admin.questions.update', $question) }}" method="POST" id="questionForm">
-            @csrf
-            @method('PUT')
+            @csrf @method('PUT')
 
             <div class="card border-0 shadow-sm mb-3">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold">Edit: Question #{{ $question->id }}</h5>
-                    <span class="text-muted small">Category: {{ $question->level->category->name_en }}</span>
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">{{ $question->question_en }}</h5>
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Category <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('messages.category') }}</label>
                             <select id="category_select" class="form-select">
                                 @foreach($categories as $cat)
                                     <option value="{{ $cat->id }}" {{ $question->level->category_id == $cat->id ? 'selected' : '' }}>
@@ -30,45 +28,36 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Level <span class="text-danger">*</span></label>
-                            <select name="level_id" id="level_select"
-                                    class="form-select @error('level_id') is-invalid @enderror" required>
+                            <label class="form-label">{{ __('messages.level') }} <span class="text-danger">*</span></label>
+                            <select name="level_id" id="level_select" class="form-select" required>
                                 @foreach($levels as $lvl)
                                     <option value="{{ $lvl->id }}" {{ old('level_id', $question->level_id) == $lvl->id ? 'selected' : '' }}>
                                         {{ $lvl->name_en }} (Serial: {{ $lvl->serial }})
                                     </option>
                                 @endforeach
                             </select>
-                            @error('level_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="col-md-9">
-                            <label class="form-label">Question (বাংলা) <span class="text-danger">*</span></label>
-                            <textarea name="question_bn" rows="2"
-                                      class="form-control @error('question_bn') is-invalid @enderror" required>{{ old('question_bn', $question->question_bn) }}</textarea>
-                            @error('question_bn') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            <label class="form-label">{{ __('messages.question_bn') }} <span class="text-muted small">({{ __('messages.optional') }})</span></label>
+                            <textarea name="question_bn" rows="2" class="form-control">{{ old('question_bn', $question->question_bn) }}</textarea>
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Marks <span class="text-danger">*</span></label>
-                            <input type="number" step="0.01" min="0.01" name="marks"
-                                   value="{{ old('marks', $question->marks) }}"
-                                   class="form-control @error('marks') is-invalid @enderror" required>
-                            @error('marks') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            <label class="form-label">{{ __('messages.marks') }} <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" min="0.01" name="marks" value="{{ old('marks', $question->marks) }}" class="form-control" required>
                         </div>
 
                         <div class="col-md-9">
-                            <label class="form-label">Question (English) <span class="text-danger">*</span></label>
-                            <textarea name="question_en" rows="2"
-                                      class="form-control @error('question_en') is-invalid @enderror" required>{{ old('question_en', $question->question_en) }}</textarea>
-                            @error('question_en') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            <label class="form-label">{{ __('messages.question_en') }} <span class="text-danger">*</span></label>
+                            <textarea name="question_en" rows="2" class="form-control" required>{{ old('question_en', $question->question_en) }}</textarea>
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('messages.status') }} <span class="text-danger">*</span></label>
                             <select name="status" class="form-select" required>
-                                <option value="1" {{ old('status', $question->status) == '1' ? 'selected' : '' }}>Active</option>
-                                <option value="0" {{ old('status', $question->status) == '0' ? 'selected' : '' }}>Inactive</option>
+                                <option value="1" {{ old('status', $question->status) == '1' ? 'selected' : '' }}>{{ __('messages.active') }}</option>
+                                <option value="0" {{ old('status', $question->status) == '0' ? 'selected' : '' }}>{{ __('messages.inactive') }}</option>
                             </select>
                         </div>
                     </div>
@@ -77,28 +66,24 @@
 
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-                    <h5 class="mb-0 fw-bold">Options</h5>
+                    <h5 class="mb-0 fw-bold">{{ __('messages.options') }}</h5>
                     <button type="button" class="btn btn-sm btn-outline-primary" onclick="addOption()">
-                        <i class="bi bi-plus-lg"></i> Add Option
+                        <i class="bi bi-plus-lg"></i> {{ __('messages.add_option') }}
                     </button>
                 </div>
                 <div class="card-body">
-                    @error('options') <div class="alert alert-danger py-2">{{ $message }}</div> @enderror
-                    @error('correct_index') <div class="alert alert-danger py-2">{{ $message }}</div> @enderror
-
                     <div class="alert alert-info py-2 small">
-                        <i class="bi bi-info-circle"></i> সঠিক উত্তরের পাশে radio button সিলেক্ট করুন।
+                        <i class="bi bi-info-circle"></i> {{ __('messages.select_correct_radio') }}
                     </div>
-
                     <div id="optionsContainer"></div>
                 </div>
             </div>
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-check-lg"></i> Update Question
+                    <i class="bi bi-check-lg"></i> {{ __('messages.update_question') }}
                 </button>
-                <a href="{{ route('admin.questions.index') }}" class="btn btn-outline-secondary">Cancel</a>
+                <a href="{{ route('admin.questions.index') }}" class="btn btn-outline-secondary">{{ __('messages.cancel') }}</a>
             </div>
         </form>
     </div>
@@ -109,50 +94,47 @@
 @push('scripts')
 <script>
     let optionCount = 0;
+    const lblOption = @json(__('messages.option'));
+    const lblOptionBn = @json(__('messages.option_bn'));
+    const lblOptionEn = @json(__('messages.option_en'));
+    const lblCorrect = @json(__('messages.correct'));
+    const lblRemove = @json(__('messages.remove'));
 
     function addOption(data = {}) {
-        if (optionCount >= 6) { alert('Maximum 6 options allowed.'); return; }
-
+        if (optionCount >= 6) { alert('Max 6'); return; }
         const container = document.getElementById('optionsContainer');
         const idx = optionCount;
-
         const html = `
-            <div class="option-row border rounded p-3 mb-2 bg-light" data-index="${idx}">
+            <div class="option-row border rounded p-3 mb-2 bg-light">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="badge bg-primary">Option ${idx + 1}</span>
+                    <span class="badge bg-primary">${lblOption} ${idx + 1}</span>
                     <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeOption(this)">
-                        <i class="bi bi-x-lg"></i> Remove
+                        <i class="bi bi-x-lg"></i> ${lblRemove}
                     </button>
                 </div>
                 <div class="row g-2">
                     <div class="col-md-5">
-                        <label class="form-label small mb-1">বাংলা <span class="text-danger">*</span></label>
-                        <input type="text" name="options[${idx}][option_bn]" class="form-control form-control-sm"
-                               value="${data.option_bn || ''}" required>
+                        <label class="form-label small mb-1">${lblOptionBn}</label>
+                        <input type="text" name="options[${idx}][option_bn]" class="form-control form-control-sm" value="${data.option_bn || ''}">
                     </div>
                     <div class="col-md-5">
-                        <label class="form-label small mb-1">English <span class="text-danger">*</span></label>
-                        <input type="text" name="options[${idx}][option_en]" class="form-control form-control-sm"
-                               value="${data.option_en || ''}" required>
+                        <label class="form-label small mb-1">${lblOptionEn} <span class="text-danger">*</span></label>
+                        <input type="text" name="options[${idx}][option_en]" class="form-control form-control-sm" value="${data.option_en || ''}" required>
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="correct_index" value="${idx}"
-                                   id="correct_${idx}" ${data.is_correct ? 'checked' : ''}>
-                            <label class="form-check-label small fw-semibold text-success" for="correct_${idx}">
-                                Correct
-                            </label>
+                            <input class="form-check-input" type="radio" name="correct_index" value="${idx}" id="correct_${idx}" ${data.is_correct ? 'checked' : ''}>
+                            <label class="form-check-label small fw-semibold text-success" for="correct_${idx}">${lblCorrect}</label>
                         </div>
                     </div>
                 </div>
-            </div>
-        `;
+            </div>`;
         container.insertAdjacentHTML('beforeend', html);
         optionCount++;
     }
 
     function removeOption(btn) {
-        if (optionCount <= 2) { alert('At least 2 options required.'); return; }
+        if (optionCount <= 2) { alert('Min 2'); return; }
         btn.closest('.option-row').remove();
         optionCount--;
     }
@@ -160,14 +142,12 @@
     document.getElementById('category_select').addEventListener('change', function () {
         const catId = this.value;
         const levelSelect = document.getElementById('level_select');
-        levelSelect.innerHTML = '<option value="">Loading...</option>';
-
-        if (!catId) { levelSelect.innerHTML = '<option value="">— Select Level —</option>'; return; }
-
+        levelSelect.innerHTML = '<option>Loading...</option>';
+        if (!catId) return;
         fetch(`/admin/levels-by-category/${catId}`, { headers: { 'Accept': 'application/json' } })
-        .then(res => res.json())
+        .then(r => r.json())
         .then(data => {
-            levelSelect.innerHTML = '<option value="">— Select Level —</option>';
+            levelSelect.innerHTML = '';
             data.forEach(lvl => {
                 const opt = document.createElement('option');
                 opt.value = lvl.id;
@@ -177,7 +157,6 @@
         });
     });
 
-    // Preload existing options
     document.addEventListener('DOMContentLoaded', function () {
         @foreach($question->options as $opt)
             addOption({
