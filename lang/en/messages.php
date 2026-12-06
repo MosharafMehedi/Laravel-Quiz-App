@@ -120,7 +120,24 @@ return [
     'instruction_3'=> 'Your answers will be submitted for evaluation.',
     'instruction_4'=> 'Your answers will be submitted for evaluation.',
     'start_quiz_now' => 'Start Quiz Now',
-
+    'content' => 'Content',
+    'manage' => 'Manage',
+    'data' => 'Data',
+    'progress_subtitle' => 'View Your Progress',
+    'level_col' => 'Level',
+    'progress' => 'Progress',
+    'passed_badge' => 'Passed',
+    'unlocked_badge' => 'Unlocked',
+    'instruction_pass' => 'If you pass this level, you will unlock the next level.',
+    'question_number' => 'Question Number',
+    'submit_check' => 'Are you sure you want to submit the quiz?',
+    'submit_confirm' => 'Confirm Submission',
+    'better_luck' => 'Better luck next time!',
+    'quiz_result' => 'Quiz Result',
+    'pass_mark_msg' => 'You scored below the pass mark. You did not pass this level.',
+    'all_attempts' => 'All Attempts',
+    'in_progress_badge' => 'In Progress',
+    'pass_mark_short' => 'Pass Mark',
     // Messages
     'no_data' => 'No data',
     'no_attempts' => 'You have not attempted any quiz yet',
@@ -131,6 +148,7 @@ return [
     'explore_levels' => 'Explore Levels',
     'questions_in_level' => 'Questions',
     'you_scored' => 'You scored',
+    'levels_unlocked_count' => 'Levels Unlocked',
 
     // Auth
     'login_subtitle' => 'Login to your account',
