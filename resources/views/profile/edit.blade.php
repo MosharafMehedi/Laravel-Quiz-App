@@ -1,29 +1,47 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends('layouts.user')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
+@section('title', __('messages.profile'))
+@section('page_title', __('messages.profile'))
+
+@section('content')
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+
+        {{-- Update Profile Info --}}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-1 fw-bold">{{ __('messages.profile') }}</h5>
+                <p class="text-muted small mb-0">Update your account's profile information and email address.</p>
             </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
+            <div class="card-body">
+                @include('profile.partials.update-profile-information-form')
             </div>
         </div>
+
+        {{-- Update Password --}}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-1 fw-bold">{{ __('messages.password') }}</h5>
+                <p class="text-muted small mb-0">Ensure your account is using a long, random password to stay secure.</p>
+            </div>
+            <div class="card-body">
+                @include('profile.partials.update-password-form')
+            </div>
+        </div>
+
+        {{-- Delete Account --}}
+        <div class="card border-0 shadow-sm mb-3 border-danger">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-1 fw-bold text-danger">{{ __('messages.delete') }}</h5>
+                <p class="text-muted small mb-0">Once your account is deleted, all of its resources and data will be permanently deleted.</p>
+            </div>
+            <div class="card-body">
+                @include('profile.partials.delete-user-form')
+            </div>
+        </div>
+
     </div>
-</x-app-layout>
+</div>
+
+@endsection

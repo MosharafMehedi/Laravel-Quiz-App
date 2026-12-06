@@ -31,7 +31,7 @@
         <input id="password" type="password" name="password"
                class="form-control @error('password') is-invalid @enderror"
                required autocomplete="new-password"
-               placeholder="{{ __('messages.password_hint') }}">
+               placeholder="{{ __('messages.password_placeholder') }}">
         @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
