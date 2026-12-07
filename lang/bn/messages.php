@@ -207,4 +207,5 @@ return [
     'landing_footer_links' => 'লিঙ্ক',
     'landing_footer_contact' => 'যোগাযোগ',
     'landing_footer_rights' => 'সর্বস্বত্ব সংরক্ষিত।',
+    'landing_footer_privacy' => 'গোপনীয়তা নীতি',
 ];

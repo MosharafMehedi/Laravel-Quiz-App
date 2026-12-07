@@ -207,4 +207,5 @@ return [
     'landing_footer_links' => 'Links',
     'landing_footer_contact' => 'Contact',
     'landing_footer_rights' => 'All rights reserved.',
+    'landing_footer_privacy' => 'Privacy Policy',
 ];
