@@ -17,7 +17,7 @@
                 <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-grid fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['categories'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['categories']) }}</h3>
                 <small class="text-muted">{{ __('messages.categories') }}</small>
             </div>
         </div>
@@ -28,7 +28,7 @@
                 <div class="rounded-circle bg-info-subtle text-info d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-layers fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['levels'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['levels']) }}</h3>
                 <small class="text-muted">{{ __('messages.levels') }}</small>
             </div>
         </div>
@@ -39,7 +39,7 @@
                 <div class="rounded-circle bg-warning-subtle text-warning d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-question-circle fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['questions'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['questions']) }}</h3>
                 <small class="text-muted">{{ __('messages.questions') }}</small>
             </div>
         </div>
@@ -50,7 +50,7 @@
                 <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-people fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['users'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['users']) }}</h3>
                 <small class="text-muted">{{ __('messages.users') }}</small>
             </div>
         </div>
@@ -61,7 +61,7 @@
                 <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-check2-circle fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['attempts'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['attempts']) }}</h3>
                 <small class="text-muted">{{ __('messages.completed') }}</small>
             </div>
         </div>
@@ -72,7 +72,7 @@
                 <div class="rounded-circle bg-secondary-subtle text-secondary d-inline-flex align-items-center justify-content-center mb-2" style="width: 44px; height: 44px;">
                     <i class="bi bi-hourglass-split fs-5"></i>
                 </div>
-                <h3 class="fw-bold mb-0">{{ $stats['in_progress'] }}</h3>
+                <h3 class="fw-bold mb-0">{{ bn_number($stats['in_progress']) }}</h3>
                 <small class="text-muted">{{ __('messages.in_progress') }}</small>
             </div>
         </div>
@@ -148,15 +148,15 @@
                                         <small class="text-muted">{{ $a->level->category->name_en ?? '' }}</small>
                                     </td>
                                     <td>
-                                        <strong>{{ $a->score }}</strong>
-                                        <small class="text-muted">/{{ $a->level->total_marks ?? 0 }}</small>
+                                        <strong>{{ bn_number($a->score) }}</strong>
+                                        <small class="text-muted">/{{ bn_number($a->level->total_marks ?? 0) }}</small>
                                     </td>
                                     <td>
                                         <span class="badge bg-{{ $a->status->value === 'completed' ? 'success' : ($a->status->value === 'in_progress' ? 'warning' : 'secondary') }}-subtle">
                                             {{ $a->status->label() }}
                                         </span>
                                     </td>
-                                    <td><small class="text-muted">{{ $a->started_at?->format('d M') }}</small></td>
+                                    <td><small class="text-muted">{{ $a->started_at ? bn_date($a->started_at, 'd M') : '—' }}</small></td>
                                 </tr>
                             @empty
                                 <tr><td colspan="5" class="text-center text-muted py-3">{{ __('messages.no_data') }}</td></tr>
@@ -189,7 +189,7 @@
                                         @if($idx === 0) 🥇
                                         @elseif($idx === 1) 🥈
                                         @elseif($idx === 2) 🥉
-                                        @else {{ $idx + 1 }}
+                                        @else {{ bn_number($idx + 1) }}
                                         @endif
                                     </td>
                                     <td>
@@ -197,8 +197,8 @@
                                             {{ $ts->user->name ?? '—' }}
                                         </a>
                                     </td>
-                                    <td>{{ $ts->attempt_count }}</td>
-                                    <td><strong class="text-primary">{{ $ts->total_score }}</strong></td>
+                                    <td>{{ bn_number($ts->attempt_count) }}</td>
+                                    <td><strong class="text-primary">{{ bn_number($ts->total_score) }}</strong></td>
                                 </tr>
                             @empty
                                 <tr><td colspan="4" class="text-center text-muted py-3">{{ __('messages.no_data') }}</td></tr>
@@ -243,6 +243,15 @@
     Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
     Chart.defaults.color = '#64748b';
 
+    // ===== Bangla digit conversion for Chart.js =====
+    const locale = '{{ app()->getLocale() }}';
+    function toBnDigits(value) {
+        if (locale !== 'bn') return String(value);
+        const en = '0123456789';
+        const bn = '০১২৩৪৫৬৭৮৯';
+        return String(value).replace(/[0-9]/g, d => bn[en.indexOf(d)]);
+    }
+
     new Chart(document.getElementById('attemptsChart'), {
         type: 'line',
         data: {
@@ -258,8 +267,21 @@
         },
         options: {
             responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.dataset.label}: ${toBnDigits(ctx.parsed.y)}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1, callback: (v) => toBnDigits(v) }
+                },
+                x: { grid: { display: false } }
+            }
         }
     });
 
@@ -275,8 +297,21 @@
         },
         options: {
             responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.dataset.label}: ${toBnDigits(ctx.parsed.y)}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1, callback: (v) => toBnDigits(v) }
+                },
+                x: { grid: { display: false } }
+            }
         }
     });
 
@@ -289,7 +324,18 @@
                 backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0,
             }]
         },
-        options: { responsive: true, plugins: { legend: { position: 'bottom' } }, cutout: '60%' }
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.label}: ${toBnDigits(ctx.parsed)}`
+                    }
+                }
+            },
+            cutout: '60%'
+        }
     });
 
     new Chart(document.getElementById('categoryChart'), {
@@ -302,7 +348,18 @@
                 borderWidth: 0,
             }]
         },
-        options: { responsive: true, plugins: { legend: { position: 'right' } }, cutout: '55%' }
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'right' },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.label}: ${toBnDigits(ctx.parsed)}`
+                    }
+                }
+            },
+            cutout: '55%'
+        }
     });
 </script>
 @endpush

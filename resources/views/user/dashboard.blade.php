@@ -27,7 +27,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center">
                 <i class="bi bi-clipboard-check fs-3 text-primary"></i>
-                <h3 class="fw-bold mt-2 mb-0">{{ $totalAttempts }}</h3>
+                <h3 class="fw-bold mt-2 mb-0">{{ bn_number($totalAttempts) }}</h3>
                 <small class="text-muted">{{ __('messages.total_attempts') }}</small>
             </div>
         </div>
@@ -36,7 +36,9 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center">
                 <i class="bi bi-unlock fs-3 text-success"></i>
-                <h3 class="fw-bold mt-2 mb-0">{{ $levelsUnlocked }} <small class="text-muted fs-6">/ {{ $totalLevels }}</small></h3>
+                <h3 class="fw-bold mt-2 mb-0">
+                    {{ bn_number($levelsUnlocked) }} <small class="text-muted fs-6">/ {{ bn_number($totalLevels) }}</small>
+                </h3>
                 <small class="text-muted">{{ __('messages.levels_unlocked') }}</small>
             </div>
         </div>
@@ -45,7 +47,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center">
                 <i class="bi bi-trophy fs-3 text-warning"></i>
-                <h3 class="fw-bold mt-2 mb-0">{{ $bestScore }}</h3>
+                <h3 class="fw-bold mt-2 mb-0">{{ bn_number($bestScore) }}</h3>
                 <small class="text-muted">{{ __('messages.best_score') }}</small>
             </div>
         </div>
@@ -54,7 +56,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body text-center">
                 <i class="bi bi-grid fs-3 text-info"></i>
-                <h3 class="fw-bold mt-2 mb-0">{{ $categoryProgress->count() }}</h3>
+                <h3 class="fw-bold mt-2 mb-0">{{ bn_number($categoryProgress->count()) }}</h3>
                 <small class="text-muted">{{ __('messages.categories') }}</small>
             </div>
         </div>
@@ -82,8 +84,8 @@
                                 <div class="progress-bar bg-success" style="width: {{ $cp->percent }}%;"></div>
                             </div>
                             <small class="text-muted">
-                                {{ __('messages.levels_unlocked_count', ['count' => $cp->unlocked, 'total' => $cp->total_levels]) }}
-                                ({{ $cp->percent }}%)
+                                {{ __('messages.levels_unlocked_count', ['count' => bn_number($cp->unlocked), 'total' => bn_number($cp->total_levels)]) }}
+                                ({{ bn_number($cp->percent) }}%)
                             </small>
                         </div>
                     </a>
@@ -120,15 +122,15 @@
                                 <small class="text-muted">{{ $a->level->category->localizedName() ?? '' }}</small>
                             </td>
                             <td>
-                                <strong>{{ $a->score }}</strong>
-                                <small class="text-muted">/ {{ $a->level->total_marks ?? 0 }}</small>
+                                <strong>{{ bn_number($a->score) }}</strong>
+                                <small class="text-muted">/ {{ bn_number($a->level->total_marks ?? 0) }}</small>
                             </td>
                             <td>
                                 <span class="badge bg-{{ $a->status->value === 'completed' ? 'success' : ($a->status->value === 'in_progress' ? 'warning' : 'secondary') }}-subtle">
                                     {{ $a->status->label() }}
                                 </span>
                             </td>
-                            <td><small>{{ $a->started_at?->format('d M, Y H:i') ?? '—' }}</small></td>
+                            <td><small>{{ $a->started_at ? bn_date($a->started_at, 'd M, Y H:i') : '—' }}</small></td>
                             <td>
                                 @if($a->status->value === 'in_progress')
                                     <a href="{{ route('user.attempts.show', $a) }}" class="btn btn-sm btn-warning">{{ __('messages.resume') }}</a>
