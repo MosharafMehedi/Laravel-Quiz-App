@@ -278,19 +278,28 @@
                 <div class="col-lg-6 hero-visual">
                     <div class="quiz-card">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-primary-subtle text-primary-emphasis">{{ __('messages.landing_level') }} 1</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis">{{ __('messages.landing_level') }} {{ bn_number(1) }}</span>
                             <span class="badge bg-success-subtle text-success-emphasis">
-                                <i class="bi bi-clock"></i> 09:42
+                                <i class="bi bi-clock"></i> {{ bn_number('09:42') }}
                             </span>
                         </div>
-                        <div class="q-num">{{ __('messages.landing_question') }} ৩ / ১০</div>
+                        <div class="q-num">{{ __('messages.landing_question') }} {{ bn_number(3) }} / {{ bn_number(10) }}</div>
                         <div class="q-text">{{ __('messages.landing_sample_question') }}</div>
-                        <div class="quiz-option">ক) ১০</div>
-                        <div class="quiz-option correct">
-                            খ) ১২ <i class="bi bi-check-circle-fill float-end"></i>
-                        </div>
-                        <div class="quiz-option">গ) ১৪</div>
-                        <div class="quiz-option">ঘ) ১৫</div>
+                        @if(app()->getLocale() === 'bn')
+                            <div class="quiz-option">ক) ১০</div>
+                            <div class="quiz-option correct">
+                                খ) ১২ <i class="bi bi-check-circle-fill float-end"></i>
+                            </div>
+                            <div class="quiz-option">গ) ১৪</div>
+                            <div class="quiz-option">ঘ) ১৫</div>
+                        @else
+                            <div class="quiz-option">A) 10</div>
+                            <div class="quiz-option correct">
+                                B) 12 <i class="bi bi-check-circle-fill float-end"></i>
+                            </div>
+                            <div class="quiz-option">C) 14</div>
+                            <div class="quiz-option">D) 15</div>
+                        @endif
                         <div class="progress mt-3" style="height: 6px;">
                             <div class="progress-bar bg-primary" style="width: 30%;"></div>
                         </div>
@@ -307,28 +316,28 @@
                 <div class="col-6 col-md-3">
                     <div class="stat-card">
                         <i class="bi bi-grid-3x3-gap"></i>
-                        <h3>{{ \App\Models\Category::where('status',1)->count() ?? 0 }}+</h3>
+                        <h3>{{ bn_number(\App\Models\Category::where('status',1)->count() ?? 0) }}+</h3>
                         <p>{{ __('messages.landing_stat_subjects') }}</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="stat-card">
                         <i class="bi bi-layers"></i>
-                        <h3>{{ \App\Models\Level::where('status',1)->count() ?? 0 }}+</h3>
+                        <h3>{{ bn_number(\App\Models\Level::where('status',1)->count() ?? 0) }}+</h3>
                         <p>{{ __('messages.landing_stat_levels') }}</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="stat-card">
                         <i class="bi bi-question-circle"></i>
-                        <h3>{{ \App\Models\Question::where('status',1)->count() ?? 0 }}+</h3>
+                        <h3>{{ bn_number(\App\Models\Question::where('status',1)->count() ?? 0) }}+</h3>
                         <p>{{ __('messages.landing_stat_questions') }}</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="stat-card">
                         <i class="bi bi-people"></i>
-                        <h3>{{ \App\Models\User::count() ?? 0 }}+</h3>
+                        <h3>{{ bn_number(\App\Models\User::count() ?? 0) }}+</h3>
                         <p>{{ __('messages.landing_stat_students') }}</p>
                     </div>
                 </div>
@@ -401,21 +410,21 @@
             <div class="row g-4">
                 <div class="col-md-4">
                     <div class="step-card">
-                        <div class="step-num">1</div>
+                        <div class="step-num">{{ bn_number(1) }}</div>
                         <h5>{{ __('messages.landing_step_1_title') }}</h5>
                         <p>{{ __('messages.landing_step_1_desc') }}</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="step-card">
-                        <div class="step-num">2</div>
+                        <div class="step-num">{{ bn_number(2) }}</div>
                         <h5>{{ __('messages.landing_step_2_title') }}</h5>
                         <p>{{ __('messages.landing_step_2_desc') }}</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="step-card">
-                        <div class="step-num">3</div>
+                        <div class="step-num">{{ bn_number(3) }}</div>
                         <h5>{{ __('messages.landing_step_3_title') }}</h5>
                         <p>{{ __('messages.landing_step_3_desc') }}</p>
                     </div>
@@ -469,7 +478,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; {{ date('Y') }} {{ config('app.name') }}. {{ __('messages.landing_footer_rights') }}
+                &copy; {{ bn_number(date('Y')) }} {{ config('app.name') }}. {{ __('messages.landing_footer_rights') }}
             </div>
         </div>
     </footer>
